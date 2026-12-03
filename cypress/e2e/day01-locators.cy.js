@@ -9,7 +9,7 @@
 //cy.contains returns only the first match. cy.get returns all matches on the webpage.
 // Why did step 6 behave the way it did?
 //Step 6 did not page because 
-// 
+// get() doesn't care what comes before it in the chain. It ignores the card and searches the whole page again.
 
 
 describe("Day 1: Cypress locator methods", () => {
@@ -22,12 +22,25 @@ describe("Day 1: Cypress locator methods", () => {
 
 
 
-it.only("cypress Locator methods", () => {
+it("cypress Locator methods", () => {
   cy.get("#inputEmail1");
   cy.get('[placeholder="Email"]');
   cy.contains("Sign in");
-  cy.contains('[status="warning"]', "Sign in").click();
+   cy.contains('[status="warning"]', "Sign in").click();
   cy.contains("nb-card", "Horizontal form").find(".custom-checkbox");
+   cy.contains("nb-card", "Horizontal form").get("button");
+
+   cy.contains("nb-card", "Horizontal form")
+     .find("button")
+     .then((buttons) => {
+       cy.log("find: " + buttons.length);
+     });
+
+   cy.contains("nb-card", "Horizontal form")
+     .get("button")
+     .then((buttons) => {
+       cy.log("get: " + buttons.length);
+     });
 });
  })
 
