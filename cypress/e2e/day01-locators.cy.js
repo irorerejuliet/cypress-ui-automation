@@ -64,7 +64,7 @@ describe("Day 1: Cypress locator methods", () => {
       .click();
   });
   //Step3::Parent: start from the Email input in that same card (#inputEmail1), go up to the card with .parents(), then find the Sign in button. Click it.
-  it.only("Parent Element", () => {
+  it.only("Parents Element", () => {
     cy.get("#inputEmail1")
       .parent("nb-card")
       .find("button")
