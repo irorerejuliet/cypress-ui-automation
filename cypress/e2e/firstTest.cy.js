@@ -37,15 +37,38 @@ it("Hello World 1", () => {
 
 
 
-it.only('Cypress Locator Methods', () => {
-  // There are three method to locate element on cypres
-  //get() - To find element on the webpage globally
-  //find() - To find only the child elements
-  //contains() - To find web elements by text 
+it('Cypress Locator Methods', () => {
+  // get() - Finds elements globally
+  // find() - Finds descendant elements within the current subject
+  // contains() - Finds elements by their text content
 
-  cy.contains('Sign in')
-  cy.contains('[status="warning"]', 'Sign in');
-  cy.contains('[nb-card"]', 'Horizontal form').find('button');
-  cy.contains('[nb-card"]', "Horizontal form").contains('Sign in')
-  cy.contains('[nb-card"]', "Horizontal form").get('button')
+  
+it("Cypress Locator Methods", () => {
+  // Locate by text
+  cy.contains("Sign in");
+
+  // Locate by attribute and text
+  cy.contains('[status="warning"]', "Sign in");
+
+  // Find button inside Horizontal form card
+  cy.contains("nb-card", "Horizontal form").find("button");
+
+  // Find Sign in button inside Horizontal form card
+  cy.contains("nb-card", "Horizontal form").contains("Sign in");
+
+  // Find button inside Horizontal form card
+  cy.contains("nb-card", "Horizontal form").find("button");
+});
+
 })
+
+it.only("cypress chain", () => {
+  cy.get("#inputEmail1").parents("nb-card").find("button").click();
+
+  cy.get("#inputEmail1")
+    .parents("form")
+    .find("nb-radio")
+    .first()
+    .should("have.text", "Option 1");
+});
+
