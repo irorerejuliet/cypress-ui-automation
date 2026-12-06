@@ -62,7 +62,7 @@ it("Cypress Locator Methods", () => {
 
 })
 
-it.only("cypress chain", () => {
+it("cypress chain", () => {
   cy.get("#inputEmail1").parents("nb-card").find("button").click();
 
   cy.get("#inputEmail1")
@@ -71,4 +71,22 @@ it.only("cypress chain", () => {
     .first()
     .should("have.text", "Option 1");
 });
+
+it .only('Reusing Locators', () => {
+//1. cypress Alias
+cy.get("#inputEmail1").as("inputEmail1");
+cy.get("@inputEmail1").parents('form').find('button');
+cy.get("@inputEmail1").parents("form").find("nb-radio");
+
+
+//2. Cyress then() method
+cy.get("#inputEmail1").then(inputEmail1 => {
+  cy.wrap(inputEmail1).parents("form").find("button");
+  cy.wrap(inputEmail1).parents("form").find("nb-radio");
+  cy.wrap('Hello').should('equal', 'Hello')
+  cy.wrap(inputEmail1).as('inputEmail2');
+});
+
+cy.get("@inputEmail1").click();
+})
 
