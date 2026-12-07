@@ -22,7 +22,7 @@ describe("Extracting values from the webpage, assertions and retry", () => {
     cy.get('[for="exampleInputEmail1"]')
       .invoke("text")
       .then((emailLabel) => {
-        console.log(emailLabel);
+       expect(emailLabel).to.equal("Email address");
       });
 
     // 3. Invoke text and save as alias
@@ -39,8 +39,11 @@ describe("Extracting values from the webpage, assertions and retry", () => {
     cy.contains("Modal & Overlays").click();
     cy.contains("Dialog").click();
 
-    cy.contains('Open with delay 10 seconds').click()
+    cy.contains("Open with delay 10 seconds").click();
+    cy.get("nb-dialog-container nb-card-header", { timeout: 11000 }).should(
+      "be.visible",
+    );
     //  cy.contains("Open with delay 20 seconds").click();
-    
+    //cypress defaultCommandTimeout, 4s by default, it retries the test untill the default timeout expires since it did not see wat it was looking for, the test fails.
   });
 });
